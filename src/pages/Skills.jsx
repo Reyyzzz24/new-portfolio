@@ -4,19 +4,28 @@ import { motion } from "framer-motion";
 import LogoLoop from "../components/LogoLoop";
 import {
     SiReact, SiJavascript, SiTypescript, SiTailwindcss,
-    SiLaravel, SiPhp, SiMysql, SiPython
+    SiLaravel, SiPhp, SiMysql, SiPython, SiGo, SiNextdotjs,
+    SiDocker, SiPostgresql, SiMongodb, SiRedis, SiGit, SiFigma
 } from 'react-icons/si';
 import { FiClock, FiUsers, FiMessageSquare, FiTarget, FiZap } from 'react-icons/fi';
 
 const techLogos = [
     { node: <SiLaravel className="text-red-500 w-8 h-8" />, title: "Laravel" },
     { node: <SiReact className="text-blue-500 w-8 h-8" />, title: "React" },
+    { node: <SiNextdotjs className="text-gray-900 w-8 h-8" />, title: "Next.js" },
     { node: <SiJavascript className="text-yellow-500 w-8 h-8" />, title: "JavaScript" },
     { node: <SiTypescript className="text-blue-700 w-8 h-8" />, title: "TypeScript" },
+    { node: <SiGo className="text-cyan-500 w-8 h-8" />, title: "Go" },
     { node: <SiPhp className="text-indigo-600 w-8 h-8" />, title: "PHP" },
-    { node: <SiMysql className="text-sky-600 w-8 h-8" />, title: "MySQL" },
     { node: <SiPython className="text-yellow-600 w-8 h-8" />, title: "Python" },
     { node: <SiTailwindcss className="text-teal-600 w-8 h-8" />, title: "Tailwind CSS" },
+    { node: <SiMysql className="text-sky-600 w-8 h-8" />, title: "MySQL" },
+    { node: <SiPostgresql className="text-blue-600 w-8 h-8" />, title: "PostgreSQL" },
+    { node: <SiMongodb className="text-green-600 w-8 h-8" />, title: "MongoDB" },
+    { node: <SiRedis className="text-red-600 w-8 h-8" />, title: "Redis" },
+    { node: <SiDocker className="text-blue-500 w-8 h-8" />, title: "Docker" },
+    { node: <SiGit className="text-orange-600 w-8 h-8" />, title: "Git" },
+    { node: <SiFigma className="text-purple-500 w-8 h-8" />, title: "Figma" },
 ];
 
 const containerVariants = {

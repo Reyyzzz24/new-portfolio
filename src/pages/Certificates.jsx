@@ -1,9 +1,24 @@
 "use client";
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { myCertificates } from '../constants';
 
+const CERTIFICATES_PER_PAGE = 4;
+
 const Certificates = () => {
+  const [page, setPage] = useState(1);
+  const totalPages = Math.ceil(myCertificates.length / CERTIFICATES_PER_PAGE);
+  const paginatedCertificates = myCertificates.slice(
+    (page - 1) * CERTIFICATES_PER_PAGE,
+    page * CERTIFICATES_PER_PAGE
+  );
+
+  const goToPage = (nextPage) => {
+    setPage(nextPage);
+    document.getElementById("certificates")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -35,14 +50,15 @@ const Certificates = () => {
           </p>
         </div>
 
-        <motion.div 
+        <motion.div
+          key={page}
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-min"
         >
-          {myCertificates.map((cert) => (
+          {paginatedCertificates.map((cert) => (
             <motion.div
               key={cert.id}
               variants={itemVariants}
@@ -86,6 +102,42 @@ const Certificates = () => {
             </motion.div>
           ))}
         </motion.div>
+
+        {totalPages > 1 && (
+          <div className="flex items-center justify-center gap-2 mt-12">
+            <button
+              onClick={() => goToPage(Math.max(1, page - 1))}
+              disabled={page === 1}
+              className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent transition"
+              aria-label="Previous page"
+            >
+              <ChevronLeft size={18} />
+            </button>
+
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+              <button
+                key={p}
+                onClick={() => goToPage(p)}
+                className={`w-9 h-9 rounded-full text-sm font-medium transition ${
+                  p === page
+                    ? "bg-gray-900 text-white"
+                    : "text-gray-600 hover:bg-gray-100"
+                }`}
+              >
+                {p}
+              </button>
+            ))}
+
+            <button
+              onClick={() => goToPage(Math.min(totalPages, page + 1))}
+              disabled={page === totalPages}
+              className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent transition"
+              aria-label="Next page"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
