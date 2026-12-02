@@ -1,5 +1,14 @@
 import React, { useRef, useEffect } from "react";
 import { motion, useScroll, useTransform, useInView, useMotionValue, animate } from "framer-motion";
+import { myProjects, careerStartDate } from "../constants";
+
+const getYearsOfExperience = () => {
+    const now = new Date();
+    const monthsElapsed =
+        (now.getFullYear() - careerStartDate.getFullYear()) * 12 +
+        (now.getMonth() - careerStartDate.getMonth());
+    return Math.max(1, Math.ceil(monthsElapsed / 12));
+};
 
 const AnimatedParagraph = ({ children }) => {
     const ref = useRef(null);
@@ -105,8 +114,8 @@ const About = () => {
 
                         <div className="w-full flex mt-12 pt-8">
                             <div className="flex flex-row items-center gap-8 md:gap-14">
-                                <StatItem number={10} suffix="+" label="Projects" />
-                                <StatItem number={3} suffix="+" label="Years Exp" />
+                                <StatItem number={myProjects.length} suffix="+" label="Projects" />
+                                <StatItem number={getYearsOfExperience()} suffix="+" label="Years Exp" />
                                 <StatItem number={99} suffix="%" label="UAT Score" />
                             </div>
                         </div>

@@ -463,4 +463,7 @@ export const experiences = [
   },
 ];
 
+// First professional Software Engineer role: Freelance Fullstack Developer, March 2026
+export const careerStartDate = new Date(2026, 2, 1);
+
 
