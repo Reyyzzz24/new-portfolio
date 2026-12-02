@@ -404,6 +404,11 @@ export const mySocials = [
     href: "https://www.instagram.com/reyulians._/",
     icon: "/assets/socials/instagram.svg",
   },
+  {
+    name: "GitHub",
+    href: "https://github.com/Reyyzzz24",
+    icon: "/assets/socials/github.svg",
+  },
 ];
 
 export const experiences = [
